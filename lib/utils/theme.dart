@@ -9,6 +9,21 @@ class AppTheme {
   static const Color subtitleColor = Color(0xFF666666);
   static const Color errorColor = Color(0xFFB00020);
   static const Color greyColor = Color(0xFF9E9E9E);
+ThemeData luxuryTheme = ThemeData(
+  brightness: Brightness.dark,
+  scaffoldBackgroundColor: const Color(0xFF0F0F0F),
+  primaryColor: const Color(0xFFD4AF37), // Gold
+  fontFamily: 'PlayfairDisplay', // optional luxury font
+  inputDecorationTheme: InputDecorationTheme(
+    filled: true,
+    fillColor: const Color(0xFF1A1A1A),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide.none,
+    ),
+    labelStyle: const TextStyle(color: Colors.white70),
+  ),
+);
 
   static ThemeData theme = ThemeData(
     primaryColor: primaryColor,

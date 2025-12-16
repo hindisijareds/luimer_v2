@@ -30,9 +30,10 @@ class _RegisterPageState extends State<RegisterPage> {
 
     try {
       await widget.auth.register(_email.text, _pass.text);
-      if (mounted) Navigator.pop(context); // back to login (AuthGate will switch)
+      if (mounted) Navigator.pop(context);
     } catch (e) {
-      setState(() => _error = e.toString().replaceFirst("Exception: ", ""));
+      setState(() =>
+          _error = e.toString().replaceFirst("Exception: ", ""));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -41,39 +42,145 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Register")),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            TextField(
-              controller: _email,
-              decoration: const InputDecoration(labelText: "Email"),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _pass,
-              obscureText: true,
-              decoration: const InputDecoration(labelText: "Password (min 6 chars)"),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _pass2,
-              obscureText: true,
-              decoration: const InputDecoration(labelText: "Confirm Password"),
-            ),
-            const SizedBox(height: 12),
-            if (_error != null)
-              Text(_error!, style: const TextStyle(color: Colors.red)),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: _loading ? null : _doRegister,
-                child: Text(_loading ? "Creating..." : "Create account"),
+      backgroundColor: const Color(0xFF0F0F0F),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            children: [
+              const SizedBox(height: 40),
+
+              // Title
+              const Text(
+                "Join Lunimer",
+                style: TextStyle(
+                  fontSize: 28,
+                  letterSpacing: 2,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white, // FIXED
+                ),
               ),
-            ),
-          ],
+
+              const SizedBox(height: 32),
+
+              Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF151515),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Column(
+                  children: [
+                    // Email
+                    TextField(
+                      controller: _email,
+                      style: const TextStyle(color: Colors.white),
+                      cursorColor: Colors.white,
+                      decoration: const InputDecoration(
+                        labelText: "Email",
+                        labelStyle: TextStyle(color: Colors.white70),
+                        filled: true,
+                        fillColor: Color(0xFF1A1A1A),
+                        border: OutlineInputBorder(
+                          borderRadius:
+                              BorderRadius.all(Radius.circular(14)),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Password
+                    TextField(
+                      controller: _pass,
+                      obscureText: true,
+                      style: const TextStyle(color: Colors.white),
+                      cursorColor: Colors.white,
+                      decoration: const InputDecoration(
+                        labelText: "Password",
+                        labelStyle: TextStyle(color: Colors.white70),
+                        filled: true,
+                        fillColor: Color(0xFF1A1A1A),
+                        border: OutlineInputBorder(
+                          borderRadius:
+                              BorderRadius.all(Radius.circular(14)),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    // Confirm Password
+                    TextField(
+                      controller: _pass2,
+                      obscureText: true,
+                      style: const TextStyle(color: Colors.white),
+                      cursorColor: Colors.white,
+                      decoration: const InputDecoration(
+                        labelText: "Confirm Password",
+                        labelStyle: TextStyle(color: Colors.white70),
+                        filled: true,
+                        fillColor: Color(0xFF1A1A1A),
+                        border: OutlineInputBorder(
+                          borderRadius:
+                              BorderRadius.all(Radius.circular(14)),
+                          borderSide: BorderSide.none,
+                        ),
+                      ),
+                    ),
+
+                    if (_error != null) ...[
+                      const SizedBox(height: 14),
+                      Text(
+                        _error!,
+                        style:
+                            const TextStyle(color: Colors.redAccent),
+                      ),
+                    ],
+
+                    const SizedBox(height: 24),
+
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: ElevatedButton(
+                        onPressed: _loading ? null : _doRegister,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor:
+                              const Color(0xFFD4AF37),
+                          foregroundColor: Colors.black,
+                          shape: RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius.circular(14),
+                          ),
+                        ),
+                        child: Text(
+                          _loading ? "Creating..." : "CREATE ACCOUNT",
+                          style: const TextStyle(
+                            letterSpacing: 1.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // Back to Login
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text(
+                  "Back to Sign In",
+                  style: TextStyle(color: Colors.white70),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
