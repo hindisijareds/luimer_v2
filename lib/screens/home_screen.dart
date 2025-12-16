@@ -6,6 +6,8 @@ import 'package:luxury_bags_new_2/screens/product_screen.dart';
 import 'package:luxury_bags_new_2/services/bag_service.dart';
 import 'package:luxury_bags_new_2/utils/theme.dart';
 import 'package:luxury_bags_new_2/widgets/bottom_nav_bar.dart';
+import 'package:provider/provider.dart';
+import 'package:luxury_bags_new_2/auth/auth_service.dart';
 
 
 class HomeScreen extends StatefulWidget {
@@ -64,11 +66,24 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            expandedHeight: 400, // Increased height for more impact
-            floating: false,
-            pinned: true,
-            backgroundColor: AppTheme.primaryColor,
-            flexibleSpace: FlexibleSpaceBar(
+  expandedHeight: 400,
+  floating: false,
+  pinned: true,
+  backgroundColor: AppTheme.primaryColor,
+
+  // 🔐 LOGOUT BUTTON
+  actions: [
+    IconButton(
+      icon: const Icon(Icons.logout),
+      tooltip: 'Logout',
+      onPressed: () {
+        context.read<AuthService>().logout();
+      },
+    ),
+  ],
+
+  flexibleSpace: FlexibleSpaceBar(
+
               background: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -116,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              'LUXURY',
+                              'Lunimer',
                               style: GoogleFonts.playfairDisplay(
                                 fontSize: 56,
                                 fontWeight: FontWeight.bold,
@@ -126,7 +141,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                               ),
                             ),
                             Text(
-                              'ESSENTIALS',
+                              'Luxury Bag',
                               style: GoogleFonts.montserrat(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w300,
@@ -317,7 +332,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
-                              '\$${bag.price.toStringAsFixed(2)}',
+                              '₱${bag.price.toStringAsFixed(2)}',
                               style: GoogleFonts.montserrat(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,

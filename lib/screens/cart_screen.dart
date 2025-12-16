@@ -164,7 +164,7 @@ class CartScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '\$${cartItem.bag.price.toStringAsFixed(2)}',
+                  '\₱${cartItem.bag.price.toStringAsFixed(2)}',
                   style: GoogleFonts.montserrat(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -270,7 +270,7 @@ class CartScreen extends StatelessWidget {
                 ),
               ),
               Text(
-                '\$${cartService.totalPrice.toStringAsFixed(2)}',
+                '\₱${cartService.totalPrice.toStringAsFixed(2)}',
                 style: GoogleFonts.montserrat(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -311,7 +311,7 @@ class CartScreen extends StatelessWidget {
                 ),
               ),
               Text(
-                '\$${cartService.totalPrice.toStringAsFixed(2)}',
+                '\₱${cartService.totalPrice.toStringAsFixed(2)}',
                 style: GoogleFonts.montserrat(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,

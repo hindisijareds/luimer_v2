@@ -329,7 +329,7 @@ class _ProductScreenState extends State<ProductScreen> {
                       ],
                     ),
                     Text(
-                      '\$${bag.price.toStringAsFixed(2)}',
+                      '\₱${bag.price.toStringAsFixed(2)}',
                       style: GoogleFonts.montserrat(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,

@@ -432,7 +432,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
                             style: GoogleFonts.montserrat(color: Colors.grey[600]),
                           ),
                           Text(
-                            '\$${cart.totalPrice.toStringAsFixed(2)}',
+                            '\₱${cart.totalPrice.toStringAsFixed(2)}',
                             style: GoogleFonts.montserrat(fontWeight: FontWeight.w500),
                           ),
                         ],
@@ -446,7 +446,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
                             style: GoogleFonts.montserrat(color: Colors.grey[600]),
                           ),
                           Text(
-                            '\$${deliveryPrice.toStringAsFixed(2)}',
+                            '\₱${deliveryPrice.toStringAsFixed(2)}',
                             style: GoogleFonts.montserrat(fontWeight: FontWeight.w500),
                           ),
                         ],
@@ -466,7 +466,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
                             ),
                           ),
                           Text(
-                            '\$${total.toStringAsFixed(2)}',
+                            '\₱${total.toStringAsFixed(2)}',
                             style: GoogleFonts.montserrat(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
@@ -549,7 +549,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
                       style: GoogleFonts.montserrat(color: Colors.grey[600]),
                     ),
                     Text(
-                      '\$${cart.totalPrice.toStringAsFixed(2)}',
+                      '\₱${cart.totalPrice.toStringAsFixed(2)}',
                       style: GoogleFonts.montserrat(fontWeight: FontWeight.w500),
                     ),
                   ],
@@ -563,7 +563,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
                       style: GoogleFonts.montserrat(color: Colors.grey[600]),
                     ),
                     Text(
-                      '\$${deliveryPrice.toStringAsFixed(2)}',
+                      '\₱${deliveryPrice.toStringAsFixed(2)}',
                       style: GoogleFonts.montserrat(fontWeight: FontWeight.w500),
                     ),
                   ],
@@ -583,7 +583,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
                       ),
                     ),
                     Text(
-                      '\$${total.toStringAsFixed(2)}',
+                      '\₱${total.toStringAsFixed(2)}',
                       style: GoogleFonts.montserrat(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -714,7 +714,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
                                     ),
                                   ),
                                   Text(
-                                    '\$${(item.bag.price * item.quantity).toStringAsFixed(2)}',
+                                    '\₱${(item.bag.price * item.quantity).toStringAsFixed(2)}',
                                     style: GoogleFonts.montserrat(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 16,
@@ -808,7 +808,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> with SingleTickerProvid
                                 ),
                                 const Spacer(),
                                 Text(
-                                  '\$${details['price'].toStringAsFixed(2)}',
+                                  '\₱${details['price'].toStringAsFixed(2)}',
                                   style: GoogleFonts.montserrat(
                                     fontWeight: FontWeight.bold,
                                     color: AppTheme.primaryColor,

@@ -130,7 +130,7 @@ class DetailScreen extends StatelessWidget {
                               Padding(
                                 padding: const EdgeInsets.only(left: 8),
                                 child: Text(
-                                  '\$${bag.price.toStringAsFixed(2)}',
+                                  '\₱${bag.price.toStringAsFixed(2)}',
                                   style: GoogleFonts.montserrat(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,

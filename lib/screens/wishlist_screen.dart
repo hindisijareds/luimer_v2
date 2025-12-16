@@ -217,7 +217,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '\$${bag.price.toStringAsFixed(2)}',
+                        '\₱${bag.price.toStringAsFixed(2)}',
                         style: GoogleFonts.montserrat(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
